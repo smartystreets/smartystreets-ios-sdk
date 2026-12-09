@@ -22,4 +22,22 @@ class USExtractSerializer: SmartySerializer {
         
         return nil
     }
+    
+    override public func Deserialize(payload: Data?, error: inout NSError!) -> Any! {
+        let smartyErrors = SmartyErrors()
+        if payload == nil {
+            let details = [NSLocalizedDescriptionKey: "The payload is nil."]
+            error = NSError(domain: smartyErrors.SSErrorDomain, code: SmartyErrors.SSErrors.ObjectNilError.rawValue, userInfo: details)
+            return nil
+        }
+        
+        do {
+            let result:USExtractResult = try JSONDecoder().decode(USExtractResult.self, from: payload!)
+            return result
+        } catch let jsonError {
+            let details = [NSLocalizedDescriptionKey: jsonError.localizedDescription]
+            error = NSError(domain: smartyErrors.SSErrorDomain, code: SmartyErrors.SSErrors.ObjectInvalidTypeError.rawValue, userInfo: details)
+            return nil
+        }
+    }
 }

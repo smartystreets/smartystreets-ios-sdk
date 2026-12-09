@@ -26,11 +26,10 @@ import Foundation
             let response = self.sender.sendRequest(request: request, error: &error.pointee)
             if error.pointee != nil { return false }
             
-            let result = self.serializer.Deserialize(payload: response?.payload, error: &error.pointee) as! NSDictionary
-            
+            let result = self.serializer.Deserialize(payload: response?.payload, error: &error.pointee) as? USExtractResult
             if error.pointee != nil { return false }
             
-            lookup.pointee.result = USExtractResult(dictionary: result)
+            lookup.pointee.result = result
             
             return true
         }

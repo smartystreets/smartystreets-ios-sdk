@@ -6,6 +6,11 @@ import Foundation
     public var metadata:USExtractMetadata?
     public var addresses:[USExtractAddress]?
     
+    enum CodingKeys: String, CodingKey {
+        case metadata = "meta"
+        case addresses = "addresses"
+    }
+    
     init(dictionary: NSDictionary) {
         super.init()
         if let metadata = dictionary["meta"] {
