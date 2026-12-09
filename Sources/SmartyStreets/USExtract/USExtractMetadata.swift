@@ -36,6 +36,9 @@ import Foundation
     }
     
     enum CodingKeys: String, CodingKey {
+        case lines = "lines"
+        case unicode = "unicode"
+        case bytes = "bytes"
         case addressCount = "address_count"
         case verifiedCount = "verified_count"
         case characterCount = "character_count"

@@ -25,9 +25,7 @@ public class USAutocompleteClient: NSObject {
             let response = self.sender.sendRequest(request: request, error: &error.pointee)
             if error.pointee != nil { return false }
 
-            let result:USAutocompleteResult = self.serializer.Deserialize(payload: response?.payload, error: &error.pointee) as! USAutocompleteResult
-
-            // Naming of parameters to allow JSON deserialization
+            let result = self.serializer.Deserialize(payload: response?.payload, error: &error.pointee) as? USAutocompleteResult
             if error.pointee != nil { return false }
 
             lookup.pointee.result = result
